@@ -1,173 +1,61 @@
+'use client';
+
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, ChevronRight } from 'lucide-react';
-import Reveal from '@/components/reveal';
-import CinematicScene from '@/components/home/cinematic-scene';
-import { HOME_SCENES } from '@/lib/home-scenes';
+import { useState } from 'react';
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Globe2, Layers3, Menu, Sparkles, X } from 'lucide-react';
 import { SITE } from '@/lib/site';
 
-function SceneIndicator({ scenes }: { scenes: { id: string; eyebrow?: string; title: string }[] }) {
-  const sections = scenes.filter((s) => s.id !== 'hero');
-  return (
-    <div className="pointer-events-none absolute right-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex">
-      {sections.map((s) => (
-        <a
-          key={s.id}
-          href={`#${s.id}`}
-          className="pointer-events-auto group flex items-center gap-3"
-          aria-label={`Go to ${s.eyebrow || s.title}`}
-        >
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/0 transition-all duration-300 group-hover:text-gold-300">
-            {s.eyebrow || s.title}
-          </span>
-          <span className="h-px w-6 bg-white/30 transition-all duration-300 group-hover:w-10 group-hover:bg-gold-400" />
-        </a>
-      ))}
-    </div>
-  );
+const values = [
+  { n: '01', title: 'Think beyond the moment.', text: 'A long-term view shapes how we build, invest and make decisions.' },
+  { n: '02', title: 'Build with intent.', text: 'We focus on meaningful work, thoughtful execution and enduring value.' },
+  { n: '03', title: 'Move forward together.', text: 'Progress is strongest when people, ideas and capabilities connect.' },
+];
+const navSections = [
+  { title: 'About', href: '/about', detail: 'Our story, mission and governance' },
+  { title: 'Businesses', href: '/companies', detail: 'Independent ventures, shared ambition' },
+  { title: 'Divisions', href: '/financial-markets', detail: 'Explore our business platforms' },
+  { title: 'Innovation', href: '/innovation', detail: 'Technology, research and collaboration' },
+  { title: 'Research', href: '/innovation/research', detail: 'Ideas and insights for what comes next' },
+  { title: 'Global Presence', href: '/global-presence', detail: 'A global point of view' },
+  { title: 'Newsroom', href: '/news', detail: 'Updates from across the group' },
+];
+
+function GlobeVisual() {
+  return <div className="hero-visual" aria-label="Abstract illustration of connected businesses and global infrastructure" role="img"><div className="glow glow-a"/><div className="glow glow-b"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="globe-core"><div className="globe-latitude lat-one"/><div className="globe-latitude lat-two"/><div className="globe-longitude"/><div className="globe-node node-a"/><div className="globe-node node-b"/><div className="globe-node node-c"/><span className="globe-word">OG</span></div><div className="visual-tag tag-top"><Sparkles size={13}/> IDEAS INTO IMPACT</div><div className="visual-tag tag-bottom"><span className="status-dot"/> A CONNECTED ECOSYSTEM</div><div className="visual-index">01 <span>/</span> 04</div></div>;
 }
 
 export default function HomePage() {
-  const [hero, ...rest] = HOME_SCENES;
-  const entityScenes = rest.filter((s) =>
-    ['orakzai-bond', 'orakzai-foundation', 'shamim-forever', 'okzbyte', 'orakzaix'].includes(s.id)
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  return <main className="landing-page">
+    <div className="announcement"><span className="announcement-mark">OG</span><span>A connected group. A forward-looking vision.</span><a href="#ecosystem">Explore our ecosystem <ArrowRight size={13}/></a><button aria-label="Dismiss announcement" onClick={(e) => e.currentTarget.parentElement?.remove()}><X size={13}/></button></div>
+    <section className="hero"><div className="hero-content"><span className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT THINKING. SHARED AMBITION.</span><h1>Building Businesses.<br/><em>Engineering</em> the Future.</h1><p>Orakzai Group brings together ventures, ideas and people to build meaningful businesses — and help shape what comes next.</p><div className="hero-actions"><Link href="#ecosystem" className="button button-gold">Explore our ecosystem <ArrowRight size={16}/></Link><Link href="/contact/partnerships" className="button button-ghost">Partner with us <ArrowUpRight size={15}/></Link></div><div className="hero-proof"><span><Layers3 size={15}/> A portfolio of independent ventures</span><i/><span><Globe2 size={15}/> Built with a global point of view</span></div></div><GlobeVisual/><a href="#overview" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a></section>
 
-  return (
-    <>
-      <CinematicScene
-        id={hero.id}
-        eyebrow={hero.eyebrow}
-        title={hero.title}
-        description={hero.description}
-        videoSrc={hero.video}
-        poster={hero.poster}
-        align={hero.align}
-        tint={hero.tint}
-      >
-        <div className="mt-10 flex animate-fade-up flex-col gap-4 sm:flex-row" style={{ animationDelay: '580ms' }}>
-          <Link
-            href="/about"
-            className="group inline-flex items-center justify-center gap-2 bg-gold-500 px-8 py-4 text-sm font-medium uppercase tracking-[0.14em] text-black transition-colors hover:bg-gold-400"
-          >
-            Discover the Group
-          </Link>
-          <a
-            href="#our-company"
-            className="inline-flex items-center justify-center gap-2 border border-white/25 px-8 py-4 text-sm font-medium uppercase tracking-[0.14em] text-white transition-all hover:border-gold-400 hover:text-gold-300"
-          >
-            Our Story
-            <ArrowDown className="h-4 w-4" />
-          </a>
-        </div>
-        <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 md:block" aria-hidden>
-          <div className="h-14 w-px overflow-hidden bg-white/15">
-            <div className="h-1/2 w-px animate-[fade-up_1.6s_ease-in-out_infinite] bg-gold-400" />
-          </div>
-        </div>
-        <SceneIndicator scenes={HOME_SCENES.map(({ id, eyebrow, title }) => ({ id, eyebrow, title }))} />
-      </CinematicScene>
+    <section id="overview" className="overview section-shell"><div className="section-meta"><span>01 / THE GROUP</span><span>WHO WE ARE</span></div><div className="overview-grid"><h2>Ambition is only<br/>the <em>beginning.</em></h2><div className="overview-copy"><p className="lead">We are a diversified business and technology group with a simple belief: lasting progress comes from building with purpose.</p><p>Across a growing ecosystem of ventures, we bring together entrepreneurial thinking, practical capability and a commitment to the long view. Each business is distinct. Our shared ambition is to create lasting value.</p><Link href="/about" className="text-link">Discover the group <ArrowUpRight size={15}/></Link></div></div><div className="overview-stats"><div><b>01</b><span>GROUP. SHARED PURPOSE.</span></div><div><b>04</b><span>FEATURED VENTURES</span></div><div><b>∞</b><span>POSSIBILITIES AHEAD</span></div></div></section>
 
-      <CinematicScene
-        id="our-company"
-        eyebrow={rest[0].eyebrow}
-        title={rest[0].title}
-        description={rest[0].description}
-        videoSrc={rest[0].video}
-        poster={rest[0].poster}
-        align={rest[0].align}
-        tint={rest[0].tint}
-      >
-        <dl className="mt-14 grid max-w-2xl grid-cols-2 gap-px bg-white/10 text-left sm:grid-cols-4">
-          {[
-            { term: 'Founded', value: '2018' },
-            { term: 'Companies', value: '3' },
-            { term: 'Foundation', value: '1' },
-            { term: 'Sectors', value: '4' },
-          ].map((stat) => (
-            <div key={stat.term} className="bg-black/80 px-6 py-6 backdrop-blur-sm">
-              <dt className="text-[10px] uppercase tracking-[0.18em] text-white/45">{stat.term}</dt>
-              <dd className="mt-2 font-serif text-3xl font-light text-gold-300">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </CinematicScene>
+    <section id="ecosystem" className="ecosystem section-shell"><div className="section-heading"><div><div className="section-meta"><span>02 / OUR BUSINESSES</span><span>INDEPENDENT BY NATURE</span></div><h2>One group.<br/><em>Many possibilities.</em></h2></div><p>Our ecosystem spans businesses with their own focus and character — connected by a common belief in building for the long term.</p></div><div className="venture-grid">{SITE.ventures.slice(0,3).map((v,i)=><a key={v.name} className={`venture-card venture-${i+1}`} href={v.href} target="_blank" rel="noopener noreferrer"><div className="venture-card-top"><span>VENTURE / 0{i+1}</span><ArrowUpRight size={17}/></div><div className="venture-symbol" aria-hidden="true">{i===0?'O':i===1?'B':'S'}</div><div className="venture-card-bottom"><div><h3>{v.name}</h3><p>{v.description}</p></div><span className="venture-arrow"><ArrowRight size={17}/></span></div></a>)}</div><div className="ecosystem-foot"><span>AND OTHER INITIATIVES IN DEVELOPMENT</span><Link href="/companies" className="text-link">View all businesses <ArrowRight size={14}/></Link></div></section>
 
-      {entityScenes.map((scene) => (
-        <CinematicScene
-          key={scene.id}
-          id={scene.id}
-          eyebrow={scene.eyebrow}
-          title={scene.title}
-          description={scene.description}
-          videoSrc={scene.video}
-          poster={scene.poster}
-          link={scene.link}
-          align={scene.align}
-          tint={scene.tint}
-        />
-      ))}
+    <section id="divisions" className="divisions section-shell"><div className="section-meta"><span>03 / OUR FOCUS</span><span>CAPABILITIES IN MOTION</span></div><div className="division-intro"><h2>Curiosity drives us.<br/><em>Possibility moves us.</em></h2><p>We work across a range of business and technology themes. The areas below reflect our broader areas of interest—not a statement that every initiative is currently operating as a standalone division.</p></div><div className="division-list">{[['01','Technology & digital products','/innovation/technology'],['02','Financial technology','/financial-markets/bond-platform'],['03','Research & emerging technology','/innovation/research'],['04','Investment & partnerships','/investment']].map(([n,t,h])=><Link href={h} key={n} className="division-row"><span>{n}</span><strong>{t}</strong><ArrowUpRight size={17}/></Link>)}</div></section>
 
-      <CinematicScene
-        id="leadership"
-        eyebrow="Leadership"
-        title="Guided by experience."
-        statement="The people leading Orakzai Group and its companies will be presented here."
-        poster="https://images.pexels.com/photos/5849505/pexels-photo-5849505.jpeg?auto=compress&cs=tinysrgb&w=2000"
-        align="center"
-        variant="statement"
-      >
-        <div className="mt-10 animate-fade-up" style={{ animationDelay: '440ms' }}>
-          <Link
-            href="/leadership"
-            className="group inline-flex items-center gap-3 border-b border-gold-500/50 pb-2 text-sm uppercase tracking-[0.18em] text-gold-300 transition-colors hover:border-gold-300 hover:text-gold-200"
-          >
-            Leadership pages
-            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </CinematicScene>
+    <section id="innovation" className="innovation"><div className="innovation-graphic" aria-hidden="true"><div className="innovation-ring ring-1"/><div className="innovation-ring ring-2"/><div className="innovation-ring ring-3"/><span>IDEAS<br/><b>IN MOTION</b></span><i className="spark spark-1"/><i className="spark spark-2"/></div><div className="innovation-copy"><div className="section-meta"><span>04 / INNOVATION</span><span>MADE TO MOVE US FORWARD</span></div><h2>Better questions.<br/><em>Brighter futures.</em></h2><p>We believe technology should open doors: to new ways of solving problems, creating products and connecting people to opportunity. Our work evolves with each venture and partnership.</p><Link href="/innovation" className="button button-outline">Explore innovation <ArrowRight size={15}/></Link></div></section>
 
-      <section id="group-index" className="relative bg-black py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal>
-            <p className="text-xs font-medium uppercase tracking-widest2 text-gold-400">
-              Group Index
-            </p>
-            <h2 className="mt-6 max-w-2xl font-serif text-4xl font-light leading-[1.12] text-white md:text-5xl">
-              Explore the group
-            </h2>
-          </Reveal>
-          <div className="mt-14">
-            {[
-              { name: 'Orakzai Bond', href: 'https://orakzaibond.com', sector: 'Digital Finance' },
-              { name: 'Orakzai Foundation', href: 'https://www.orakzai.org', sector: 'Philanthropy' },
-              { name: 'Shamim Forever', href: 'https://shamimforever.com', sector: 'Luxury & Lifestyle' },
-              { name: 'OkzByte', href: 'https://okzbyte.com', sector: 'Technology' },
-              { name: 'OrakzaiX', href: '#orakzaix', sector: 'Group Venture' },
-            ].map((entity, i) => (
-              <Reveal key={entity.name} delay={i * 60}>
-                <a
-                  href={entity.href}
-                  target={entity.href.startsWith('http') ? '_blank' : undefined}
-                  rel={entity.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group grid grid-cols-12 items-center border-t border-white/10 py-7 transition-colors last:border-b hover:bg-white/[0.03]"
-                >
-                  <span className="col-span-1 pl-1 text-sm text-white/30">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="col-span-7 font-serif text-2xl font-light text-white transition-colors group-hover:text-gold-300 sm:text-3xl">
-                    {entity.name}
-                  </span>
-                  <span className="col-span-3 text-xs uppercase tracking-[0.14em] text-white/40">
-                    {entity.sector}
-                  </span>
-                  <span className="col-span-1 flex justify-end pr-2">
-                    <ArrowUpRight className="h-5 w-5 text-white/30 transition-all group-hover:text-gold-300" />
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+    <section id="global" className="global-section section-shell"><div className="section-meta"><span>05 / GLOBAL PERSPECTIVE</span><span>ROOTED IN PURPOSE</span></div><div className="global-grid"><div><h2>Local roots.<br/><em>Open horizons.</em></h2><p>We look outward—to ideas, partners and opportunities wherever they may be found. Our public website will be updated as verified locations and operating details are confirmed.</p><Link href="/global-presence" className="text-link">Our global perspective <ArrowUpRight size={15}/></Link></div><div className="world-graphic" role="img" aria-label="Abstract world map illustrating a global perspective"><div className="world-grid"/><div className="world-orbit world-orbit-a"/><div className="world-orbit world-orbit-b"/><span className="world-label">A GLOBAL<br/>POINT OF VIEW</span><span className="world-coordinate">PURPOSE / PARTNERSHIP / PROGRESS</span></div></div></section>
+
+    <section id="leadership" className="leadership section-shell"><div className="section-meta"><span>06 / LEADERSHIP</span><span>GUIDED BY PURPOSE</span></div><div className="leadership-grid"><h2>Leadership with<br/><em>a long view.</em></h2><div className="leader-card"><span className="leader-index">FOUNDER &amp; CHAIRMAN</span><h3>Faisal Orakzai</h3><Link href="/leadership" aria-label="Learn about Faisal Orakzai" className="leader-link"><ArrowUpRight size={18}/></Link></div><div className="leader-card"><span className="leader-index">CHIEF EXECUTIVE OFFICER</span><h3>Dr Asma Orakzai</h3><Link href="/leadership" aria-label="Learn about Dr Asma Orakzai" className="leader-link"><ArrowUpRight size={18}/></Link></div></div><p className="leadership-note">Leadership titles reflect the information provided for this project. Further profiles will be added when approved details are available.</p></section>
+
+    <section id="news" className="news section-shell"><div className="section-meta"><span>07 / NEWSROOM</span><span>NOTES FROM THE GROUP</span></div><div className="news-row"><h2>News &amp; <em>updates.</em></h2><Link href="/news" className="text-link">Visit newsroom <ArrowRight size={14}/></Link></div><div className="news-card"><div className="news-date"><span>ORAKZAI GROUP</span><span>UPDATES</span></div><div><h3>Stories and announcements from across our ecosystem.</h3><p>Verified group news, company updates and perspectives will appear here.</p></div><Link href="/news" aria-label="Visit the newsroom"><ArrowUpRight size={19}/></Link></div></section>
+
+    <section id="partnerships" className="partnerships"><div className="partnership-inner"><span className="eyebrow"><span className="eyebrow-line"/> PARTNERSHIPS &amp; OPPORTUNITIES</span><h2>Good things happen<br/>when <em>ambition connects.</em></h2><p>Have an idea, an opportunity or a shared vision? Let’s start a conversation.</p><Link href="/contact/partnerships" className="button button-gold">Partner with us <ArrowRight size={16}/></Link><span className="partnership-stamp" aria-hidden="true">OG</span></div></section>
+
+    <section className="faq-section section-shell"><div className="faq-heading"><div className="section-meta"><span>08 / FAQ</span><span>GOOD TO KNOW</span></div><h2>Questions, <em>answered.</em></h2></div><div className="faq-list">{[
+      ['What is Orakzai Group?', 'Orakzai Group is a diversified business and technology group bringing together independent ventures and initiatives under a shared long-term vision.'],
+      ['Which businesses are part of the group?', 'The group’s business ecosystem includes OkzByte, OKBOND and Shamim Forever, alongside the Orakzai Foundation. Follow each official venture link for its own information.'],
+      ['How can I explore a partnership?', 'Visit our partnerships page to find the right path for business inquiries and collaboration opportunities.'],
+      ['Where does Orakzai Group operate?', 'We are developing a verified global-presence overview. Specific office locations and operating countries will be added when confirmed.'],
+    ].map(([q,a],i)=><div key={q} className={`faq-item ${openFaq===i?'faq-open':''}`}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={17}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></section>
+
+    <section className="app-coming"><div className="app-orbit" aria-hidden="true"><div className="phone-shell"><div className="phone-screen"><span>OG</span><i/><i/><i/></div></div><div className="app-orbit-dot"/></div><div><span className="eyebrow"><span className="eyebrow-line"/> SOMETHING NEW IS TAKING SHAPE</span><h2>The next chapter<br/><em>is on its way.</em></h2><p>We’re preparing a new digital experience for the Orakzai Group ecosystem. More details will be shared as the launch takes shape.</p><span className="coming-badge"><span className="status-dot"/> APP IN DEVELOPMENT</span></div></section>
+
+    <div className="landing-bottom"><span>ORAKZAI GROUP — BUILDING FOR THE LONG TERM</span><Link href="/about/governance">Governance &amp; responsibility <ArrowUpRight size={13}/></Link></div>
+  </main>;
 }
