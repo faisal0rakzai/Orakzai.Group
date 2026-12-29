@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Footer from '@/components/layout/footer';
 import SidebarShell from '@/components/layout/sidebar-shell';
+import shellStyles from '@/components/layout/sidebar-shell.module.css';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -21,5 +22,5 @@ const organization = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className="font-sans"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} /><a className="skip-link" href="#main-content">Skip to content</a><SidebarShell/><main id="main-content">{children}</main><Footer/></body></html>;
+  return <html lang="en"><body className="font-sans"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} /><a className={shellStyles.skipLink} href="#main-content">Skip to content</a><SidebarShell/><main id="main-content">{children}</main><Footer/></body></html>;
 }
