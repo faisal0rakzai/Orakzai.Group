@@ -2,60 +2,88 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Globe2, Layers3, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, Cpu, Landmark, Layers3, Sparkles } from 'lucide-react';
 import { SITE } from '@/lib/site';
 
-const values = [
-  { n: '01', title: 'Think beyond the moment.', text: 'A long-term view shapes how we build, invest and make decisions.' },
-  { n: '02', title: 'Build with intent.', text: 'We focus on meaningful work, thoughtful execution and enduring value.' },
-  { n: '03', title: 'Move forward together.', text: 'Progress is strongest when people, ideas and capabilities connect.' },
-];
-const navSections = [
-  { title: 'About', href: '/about', detail: 'Our story, mission and governance' },
-  { title: 'Businesses', href: '/companies', detail: 'Independent ventures, shared ambition' },
-  { title: 'Divisions', href: '/financial-markets', detail: 'Explore our business platforms' },
-  { title: 'Innovation', href: '/innovation', detail: 'Technology, research and collaboration' },
-  { title: 'Research', href: '/innovation/research', detail: 'Ideas and insights for what comes next' },
-  { title: 'Global Presence', href: '/global-presence', detail: 'A global point of view' },
-  { title: 'Newsroom', href: '/news', detail: 'Updates from across the group' },
+const categories = ['Popular', 'Technology', 'Finance', 'Real Estate'] as const;
+type Category = (typeof categories)[number];
+
+type Venture = {
+  name: string;
+  category: string;
+  filter: Category;
+  mark: string;
+  href?: string;
+  planned?: boolean;
+};
+
+const ventures: Venture[] = [
+  { name: 'OkzByte', category: 'AI & Technology', filter: 'Technology', mark: 'O', href: SITE.ventures[0].href },
+  { name: 'OKBOND', category: 'Blockchain & Digital Finance', filter: 'Finance', mark: 'B', href: SITE.ventures[1].href },
+  { name: 'Shamim Forever', category: 'Luxury & Lifestyle', filter: 'Popular', mark: 'S', href: SITE.ventures[2].href },
+  { name: 'Orakzai Properties', category: 'Real Estate · planned initiative', filter: 'Real Estate', mark: 'P', planned: true },
+  { name: 'Orakzai Group', category: 'Business Ecosystem', filter: 'Popular', mark: 'OG', href: '/companies' },
 ];
 
-function GlobeVisual() {
-  return <div className="hero-visual" aria-label="Abstract illustration of connected businesses and global infrastructure" role="img"><div className="glow glow-a"/><div className="glow glow-b"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="globe-core"><div className="globe-latitude lat-one"/><div className="globe-latitude lat-two"/><div className="globe-longitude"/><div className="globe-node node-a"/><div className="globe-node node-b"/><div className="globe-node node-c"/><span className="globe-word">OG</span></div><div className="visual-tag tag-top"><Sparkles size={13}/> IDEAS INTO IMPACT</div><div className="visual-tag tag-bottom"><span className="status-dot"/> A CONNECTED ECOSYSTEM</div><div className="visual-index">01 <span>/</span> 04</div></div>;
+function VentureRow({ venture }: { venture: Venture }) {
+  const content = <>
+    <span className={`mobile-venture-mark mark-${venture.mark.toLowerCase()}`} aria-hidden="true">{venture.mark}</span>
+    <span className="mobile-venture-copy"><strong>{venture.name}</strong><small>{venture.category}</small></span>
+    {venture.planned ? <span className="venture-status">PLANNED</span> : <ArrowUpRight className="venture-open" size={17} aria-hidden="true" />}
+  </>;
+  return venture.href
+    ? <a className="mobile-venture-row" href={venture.href} target={venture.href.startsWith('http') ? '_blank' : undefined} rel={venture.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{content}</a>
+    : <div className="mobile-venture-row mobile-venture-planned" aria-label={`${venture.name}, planned initiative`}>{content}</div>;
 }
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  return <main className="landing-page">
-    <div className="announcement"><span className="announcement-mark">OG</span><span>A connected group. A forward-looking vision.</span><a href="#ecosystem">Explore our ecosystem <ArrowRight size={13}/></a><button aria-label="Dismiss announcement" onClick={(e) => e.currentTarget.parentElement?.remove()}><X size={13}/></button></div>
-    <section className="hero"><div className="hero-content"><span className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT THINKING. SHARED AMBITION.</span><h1>Building Businesses.<br/><em>Engineering</em> the Future.</h1><p>Orakzai Group brings together ventures, ideas and people to build meaningful businesses — and help shape what comes next.</p><div className="hero-actions"><Link href="#ecosystem" className="button button-gold">Explore our ecosystem <ArrowRight size={16}/></Link><Link href="/contact/partnerships" className="button button-ghost">Partner with us <ArrowUpRight size={15}/></Link></div><div className="hero-proof"><span><Layers3 size={15}/> A portfolio of independent ventures</span><i/><span><Globe2 size={15}/> Built with a global point of view</span></div></div><GlobeVisual/><a href="#overview" className="scroll-cue"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a></section>
+  const [activeCategory, setActiveCategory] = useState<Category>('Popular');
+  const visibleVentures = activeCategory === 'Popular'
+    ? ventures
+    : ventures.filter((venture) => venture.filter === activeCategory);
 
-    <section id="overview" className="overview section-shell"><div className="section-meta"><span>01 / THE GROUP</span><span>WHO WE ARE</span></div><div className="overview-grid"><h2>Ambition is only<br/>the <em>beginning.</em></h2><div className="overview-copy"><p className="lead">We are a diversified business and technology group with a simple belief: lasting progress comes from building with purpose.</p><p>Across a growing ecosystem of ventures, we bring together entrepreneurial thinking, practical capability and a commitment to the long view. Each business is distinct. Our shared ambition is to create lasting value.</p><Link href="/about" className="text-link">Discover the group <ArrowUpRight size={15}/></Link></div></div><div className="overview-stats"><div><b>01</b><span>GROUP. SHARED PURPOSE.</span></div><div><b>04</b><span>FEATURED VENTURES</span></div><div><b>∞</b><span>POSSIBILITIES AHEAD</span></div></div></section>
+  return <main className="group-mobile-home">
+    <section className="mobile-home-hero" aria-labelledby="home-title">
+      <div className="established-block"><strong>{SITE.founded}</strong><span>GROUP ESTABLISHED</span></div>
+      <p className="mobile-hero-kicker">ORAKZAI GROUP</p>
+      <h1 id="home-title">BUILDING<br /><em>THE FUTURE</em></h1>
+      <p className="mobile-hero-description">A diversified business and technology group building businesses across technology, finance, real estate and emerging industries.</p>
+      <div className="mobile-vision-pair" aria-label="Future vision targets">
+        <div className="mobile-vision-stat"><strong>12</strong><span>Mother Companies</span><small>LONG-TERM VISION</small></div>
+        <div className="mobile-vision-divider" aria-hidden="true" />
+        <div className="mobile-vision-stat"><strong>250</strong><span>Projects</span><small>LONG-TERM VISION</small></div>
+      </div>
+      <Link className="mobile-home-cta" href="#group-info">EXPLORE OUR GROUP <ArrowRight size={16} aria-hidden="true" /></Link>
+      <span className="mobile-hero-footnote">A VISION FOR WHAT WE CAN BUILD TOGETHER</span>
+    </section>
 
-    <section id="ecosystem" className="ecosystem section-shell"><div className="section-heading"><div><div className="section-meta"><span>02 / OUR BUSINESSES</span><span>INDEPENDENT BY NATURE</span></div><h2>One group.<br/><em>Many possibilities.</em></h2></div><p>Our ecosystem spans businesses with their own focus and character — connected by a common belief in building for the long term.</p></div><div className="venture-grid">{SITE.ventures.slice(0,3).map((v,i)=><a key={v.name} className={`venture-card venture-${i+1}`} href={v.href} target="_blank" rel="noopener noreferrer"><div className="venture-card-top"><span>VENTURE / 0{i+1}</span><ArrowUpRight size={17}/></div><div className="venture-symbol" aria-hidden="true">{i===0?'O':i===1?'B':'S'}</div><div className="venture-card-bottom"><div><h3>{v.name}</h3><p>{v.description}</p></div><span className="venture-arrow"><ArrowRight size={17}/></span></div></a>)}</div><div className="ecosystem-foot"><span>AND OTHER INITIATIVES IN DEVELOPMENT</span><Link href="/companies" className="text-link">View all businesses <ArrowRight size={14}/></Link></div></section>
+    <section className="mobile-ventures" aria-labelledby="ventures-heading">
+      <div className="mobile-section-heading"><span>OUR ECOSYSTEM</span><h2 id="ventures-heading">Ventures &amp; initiatives</h2></div>
+      <div className="mobile-venture-tabs" role="tablist" aria-label="Filter ventures">
+        {categories.map((category) => <button key={category} role="tab" aria-selected={activeCategory === category} className={activeCategory === category ? 'is-active' : ''} onClick={() => setActiveCategory(category)}>{category}</button>)}
+      </div>
+      <div className="mobile-venture-list" role="tabpanel" aria-label={`${activeCategory} ventures`}>
+        {visibleVentures.map((venture) => <VentureRow key={venture.name} venture={venture} />)}
+      </div>
+      <Link className="mobile-view-all" href="/companies">View all businesses <ArrowRight size={14} aria-hidden="true" /></Link>
+    </section>
 
-    <section id="divisions" className="divisions section-shell"><div className="section-meta"><span>03 / OUR FOCUS</span><span>CAPABILITIES IN MOTION</span></div><div className="division-intro"><h2>Curiosity drives us.<br/><em>Possibility moves us.</em></h2><p>We work across a range of business and technology themes. The areas below reflect our broader areas of interest—not a statement that every initiative is currently operating as a standalone division.</p></div><div className="division-list">{[['01','Technology & digital products','/innovation/technology'],['02','Financial technology','/financial-markets/bond-platform'],['03','Research & emerging technology','/innovation/research'],['04','Investment & partnerships','/investment']].map(([n,t,h])=><Link href={h} key={n} className="division-row"><span>{n}</span><strong>{t}</strong><ArrowUpRight size={17}/></Link>)}</div></section>
+    <section className="mobile-recognition" aria-labelledby="identity-heading">
+      <div className="identity-seal" aria-hidden="true"><span>OG</span><i /></div>
+      <div><span className="mobile-section-label">CORPORATE IDENTITY</span><h2 id="identity-heading">An independent group.<br /><em>A long-term vision.</em></h2><p>Established in 2018, Orakzai Group brings together businesses and initiatives under a shared ambition. This section reflects verified group identity—not awards, rankings, or claimed partnerships.</p></div>
+    </section>
 
-    <section id="innovation" className="innovation"><div className="innovation-graphic" aria-hidden="true"><div className="innovation-ring ring-1"/><div className="innovation-ring ring-2"/><div className="innovation-ring ring-3"/><span>IDEAS<br/><b>IN MOTION</b></span><i className="spark spark-1"/><i className="spark spark-2"/></div><div className="innovation-copy"><div className="section-meta"><span>04 / INNOVATION</span><span>MADE TO MOVE US FORWARD</span></div><h2>Better questions.<br/><em>Brighter futures.</em></h2><p>We believe technology should open doors: to new ways of solving problems, creating products and connecting people to opportunity. Our work evolves with each venture and partnership.</p><Link href="/innovation" className="button button-outline">Explore innovation <ArrowRight size={15}/></Link></div></section>
-
-    <section id="global" className="global-section section-shell"><div className="section-meta"><span>05 / GLOBAL PERSPECTIVE</span><span>ROOTED IN PURPOSE</span></div><div className="global-grid"><div><h2>Local roots.<br/><em>Open horizons.</em></h2><p>We look outward—to ideas, partners and opportunities wherever they may be found. Our public website will be updated as verified locations and operating details are confirmed.</p><Link href="/global-presence" className="text-link">Our global perspective <ArrowUpRight size={15}/></Link></div><div className="world-graphic" role="img" aria-label="Abstract world map illustrating a global perspective"><div className="world-grid"/><div className="world-orbit world-orbit-a"/><div className="world-orbit world-orbit-b"/><span className="world-label">A GLOBAL<br/>POINT OF VIEW</span><span className="world-coordinate">PURPOSE / PARTNERSHIP / PROGRESS</span></div></div></section>
-
-    <section id="leadership" className="leadership section-shell"><div className="section-meta"><span>06 / LEADERSHIP</span><span>GUIDED BY PURPOSE</span></div><div className="leadership-grid"><h2>Leadership with<br/><em>a long view.</em></h2><div className="leader-card"><span className="leader-index">FOUNDER &amp; CHAIRMAN</span><h3>Faisal Orakzai</h3><Link href="/leadership" aria-label="Learn about Faisal Orakzai" className="leader-link"><ArrowUpRight size={18}/></Link></div><div className="leader-card"><span className="leader-index">CHIEF EXECUTIVE OFFICER</span><h3>Dr Asma Orakzai</h3><Link href="/leadership" aria-label="Learn about Dr Asma Orakzai" className="leader-link"><ArrowUpRight size={18}/></Link></div></div><p className="leadership-note">Leadership titles reflect the information provided for this project. Further profiles will be added when approved details are available.</p></section>
-
-    <section id="news" className="news section-shell"><div className="section-meta"><span>07 / NEWSROOM</span><span>NOTES FROM THE GROUP</span></div><div className="news-row"><h2>News &amp; <em>updates.</em></h2><Link href="/news" className="text-link">Visit newsroom <ArrowRight size={14}/></Link></div><div className="news-card"><div className="news-date"><span>ORAKZAI GROUP</span><span>UPDATES</span></div><div><h3>Stories and announcements from across our ecosystem.</h3><p>Verified group news, company updates and perspectives will appear here.</p></div><Link href="/news" aria-label="Visit the newsroom"><ArrowUpRight size={19}/></Link></div></section>
-
-    <section id="partnerships" className="partnerships"><div className="partnership-inner"><span className="eyebrow"><span className="eyebrow-line"/> PARTNERSHIPS &amp; OPPORTUNITIES</span><h2>Good things happen<br/>when <em>ambition connects.</em></h2><p>Have an idea, an opportunity or a shared vision? Let’s start a conversation.</p><Link href="/contact/partnerships" className="button button-gold">Partner with us <ArrowRight size={16}/></Link><span className="partnership-stamp" aria-hidden="true">OG</span></div></section>
-
-    <section className="faq-section section-shell"><div className="faq-heading"><div className="section-meta"><span>08 / FAQ</span><span>GOOD TO KNOW</span></div><h2>Questions, <em>answered.</em></h2></div><div className="faq-list">{[
-      ['What is Orakzai Group?', 'Orakzai Group is a diversified business and technology group bringing together independent ventures and initiatives under a shared long-term vision.'],
-      ['Which businesses are part of the group?', 'The group’s business ecosystem includes OkzByte, OKBOND and Shamim Forever, alongside the Orakzai Foundation. Follow each official venture link for its own information.'],
-      ['How can I explore a partnership?', 'Visit our partnerships page to find the right path for business inquiries and collaboration opportunities.'],
-      ['Where does Orakzai Group operate?', 'We are developing a verified global-presence overview. Specific office locations and operating countries will be added when confirmed.'],
-    ].map(([q,a],i)=><div key={q} className={`faq-item ${openFaq===i?'faq-open':''}`}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{q}</span><ChevronDown size={17}/></button>{openFaq===i&&<p>{a}</p>}</div>)}</div></section>
-
-    <section className="app-coming"><div className="app-orbit" aria-hidden="true"><div className="phone-shell"><div className="phone-screen"><span>OG</span><i/><i/><i/></div></div><div className="app-orbit-dot"/></div><div><span className="eyebrow"><span className="eyebrow-line"/> SOMETHING NEW IS TAKING SHAPE</span><h2>The next chapter<br/><em>is on its way.</em></h2><p>We’re preparing a new digital experience for the Orakzai Group ecosystem. More details will be shared as the launch takes shape.</p><span className="coming-badge"><span className="status-dot"/> APP IN DEVELOPMENT</span></div></section>
-
-    <div className="landing-bottom"><span>ORAKZAI GROUP — BUILDING FOR THE LONG TERM</span><Link href="/about/governance">Governance &amp; responsibility <ArrowUpRight size={13}/></Link></div>
+    <section className="mobile-long-term" id="group-info" aria-labelledby="long-term-heading">
+      <span className="mobile-section-label"><Sparkles size={13} aria-hidden="true" /> OUR PURPOSE</span>
+      <h2 id="long-term-heading">BUILT FOR<br /><em>THE LONG TERM</em></h2>
+      <p className="mobile-long-term-copy">We are building an ecosystem for developing technology, businesses and opportunities. Our mission is to bring entrepreneurial thinking and practical capability together—creating a stronger foundation for what comes next.</p>
+      <div className="mobile-fact-list">
+        <div className="mobile-fact"><span className="fact-icon"><Landmark size={17} /></span><span><small>FOUNDED</small><strong>2018</strong></span></div>
+        <div className="mobile-fact"><span className="fact-icon"><Building2 size={17} /></span><span><small>FOUNDER &amp; CHAIRMAN</small><strong>Faisal Orakzai</strong></span></div>
+        <div className="mobile-fact"><span className="fact-icon"><Layers3 size={17} /></span><span><small>GROUP VISION · FUTURE GOAL</small><strong>12 Mother Companies</strong></span></div>
+        <div className="mobile-fact"><span className="fact-icon"><Cpu size={17} /></span><span><small>LONG-TERM PROJECT VISION · FUTURE GOAL</small><strong>250 Projects</strong></span></div>
+      </div>
+      <p className="mobile-goal-note">The 12-company and 250-project figures are future vision targets—not completed achievements or current operating totals.</p>
+    </section>
   </main>;
 }
