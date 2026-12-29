@@ -1,12 +1,8 @@
 import type { Metadata } from 'next';
-import { Inter, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import Footer from '@/components/layout/footer';
 import SidebarShell from '@/components/layout/sidebar-shell';
 import { SITE } from '@/lib/site';
-
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-serif', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'Orakzai Group — Building Businesses. Engineering the Future.', template: '%s — Orakzai Group' },
@@ -25,5 +21,5 @@ const organization = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${cormorant.variable}`}><body className="font-sans"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} /><a className="skip-link" href="#main-content">Skip to content</a><SidebarShell/><main id="main-content">{children}</main><Footer/></body></html>;
+  return <html lang="en"><body className="font-sans"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} /><a className="skip-link" href="#main-content">Skip to content</a><SidebarShell/><main id="main-content">{children}</main><Footer/></body></html>;
 }
