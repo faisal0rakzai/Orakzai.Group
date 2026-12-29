@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function OkzBytePage() {
-  return <ComingSoonPage title="OkzByte" description="Company profile is being prepared." />;
+export const metadata = { title: 'OkzByte' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Our Businesses"
+      title="OkzByte"
+      description="Technology company of the group."
+    />
+  );
 }

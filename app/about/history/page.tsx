@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function AboutHistoryPage() {
-  return <ComingSoonPage title="Our History" description="A chronological account of the group since 2018 is being prepared." />;
+export const metadata = { title: 'History & Milestones' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Our Company"
+      title="History & Milestones"
+      description="Key moments in the group's development since 2018."
+    />
+  );
 }

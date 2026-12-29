@@ -1,5 +1,7 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function ContactBusinessPage() {
-  return <ComingSoonPage title="Business Enquiries" description="Business contact channels are being prepared." />;
+export const metadata = { title: 'Business Enquiries' };
+
+export default function Page() {
+  return <ComingSoonPage eyebrow="Contact" title="Business Enquiries" description="Business enquiry guidance will be published here when confirmed." />;
 }

@@ -1,11 +1,13 @@
-import PageHero from '@/components/page-hero';
+import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function FinancialMarketsPage() {
+export const metadata = { title: 'Financial Markets' };
+
+export default function Page() {
   return (
-    <PageHero
+    <ComingSoonPage
       eyebrow="Financial Markets"
-      title="Market Overview"
-      description="Group financial markets platform overview coming soon."
+      title="Markets Overview"
+      description="The group's financial-markets activities will be presented here."
     />
   );
 }

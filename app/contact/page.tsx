@@ -1,11 +1,13 @@
-import PageHero from '@/components/page-hero';
+import ComingSoonPage from '@/components/coming-soon-page';
+
+export const metadata = { title: 'Contact' };
 
 export default function ContactPage() {
   return (
-    <PageHero
+    <ComingSoonPage
       eyebrow="Contact"
-      title="Get in Touch"
-      description="A conversation is the first step of every venture."
+      title="Reach the group office"
+      description="Get in touch with Orakzai Group for general enquiries and partnerships."
     />
   );
 }

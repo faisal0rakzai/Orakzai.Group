@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function AboutMissionPage() {
-  return <ComingSoonPage title="Mission & Vision" description="Our mission and vision statements are being finalised." />;
+export const metadata = { title: 'Mission & Values' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Our Company"
+      title="Mission & Values"
+      description="The principles that guide how Orakzai Group and its companies operate."
+    />
+  );
 }

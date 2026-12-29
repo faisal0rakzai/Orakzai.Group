@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function CareersLifePage() {
-  return <ComingSoonPage title="Life at Orakzai Group" description="A look inside our working culture is being prepared." />;
+export const metadata = { title: 'Life at Orakzai' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Careers"
+      title="Life at Orakzai"
+      description="What it is like to work across the group's companies."
+    />
+  );
 }

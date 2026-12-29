@@ -1,5 +1,7 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function ForexPage() {
-  return <ComingSoonPage title="Forex" description="Foreign exchange coverage is being prepared." />;
+export const metadata = { title: 'Forex' };
+
+export default function Page() {
+  return <ComingSoonPage eyebrow="Financial Markets" title="Forex" description="Information for this market area will be published here when confirmed." />;
 }

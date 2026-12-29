@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function InsightsPage() {
-  return <ComingSoonPage title="Market Insights" description="Market insights are being prepared." />;
+export const metadata = { title: 'Market Insights' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Financial Markets"
+      title="Market Insights"
+      description="Analysis and insight publications will be presented here."
+    />
+  );
 }

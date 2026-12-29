@@ -1,5 +1,13 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function ContactGeneralPage() {
-  return <ComingSoonPage title="General Enquiries" description="General contact channels are being prepared." />;
+export const metadata = { title: 'General Enquiries' };
+
+export default function Page() {
+  return (
+    <ComingSoonPage
+      eyebrow="Contact"
+      title="General Enquiries"
+      description="How to reach the group for general questions."
+    />
+  );
 }

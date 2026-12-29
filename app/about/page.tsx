@@ -1,11 +1,13 @@
-import PageHero from '@/components/page-hero';
+import ComingSoonPage from '@/components/coming-soon-page';
+
+export const metadata = { title: 'About' };
 
 export default function AboutPage() {
   return (
-    <PageHero
-      eyebrow="Our Company"
-      title="About Orakzai Group"
-      description="A diversified business group established in 2018. Full company profile coming soon."
+    <ComingSoonPage
+      eyebrow="About"
+      title="The story behind the group"
+      description="Who we are, what guides us and how the group is organised."
     />
   );
 }

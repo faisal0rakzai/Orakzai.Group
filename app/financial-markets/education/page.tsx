@@ -1,5 +1,7 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function EducationPage() {
-  return <ComingSoonPage title="Market Education" description="Educational resources are being prepared." />;
+export const metadata = { title: 'Market Education' };
+
+export default function Page() {
+  return <ComingSoonPage eyebrow="Financial Markets" title="Market Education" description="Educational resources will be published here when confirmed." />;
 }

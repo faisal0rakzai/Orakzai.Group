@@ -1,11 +1,13 @@
-import PageHero from '@/components/page-hero';
+import ComingSoonPage from '@/components/coming-soon-page';
+
+export const metadata = { title: 'Companies' };
 
 export default function CompaniesPage() {
   return (
-    <PageHero
-      eyebrow="Our Businesses"
-      title="Group Companies"
-      description="One group. Many independent companies. Company profiles coming soon."
+    <ComingSoonPage
+      eyebrow="Companies"
+      title="The group companies"
+      description="Profiles of the independent companies within Orakzai Group."
     />
   );
 }

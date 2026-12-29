@@ -1,5 +1,7 @@
 import ComingSoonPage from '@/components/coming-soon-page';
 
-export default function CryptocurrencyPage() {
-  return <ComingSoonPage title="Cryptocurrency" description="Digital asset coverage is being prepared." />;
+export const metadata = { title: 'Cryptocurrency' };
+
+export default function Page() {
+  return <ComingSoonPage eyebrow="Financial Markets" title="Cryptocurrency" description="Information for this market area will be published here when confirmed." />;
 }
