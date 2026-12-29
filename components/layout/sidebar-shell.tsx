@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
@@ -17,7 +18,7 @@ const menus = [
 ];
 
 function Wordmark() {
-  return <Link href="/" className={styles.brand} aria-label="Orakzai Group home"><span className={styles.brandMark} aria-hidden="true"><svg viewBox="0 0 42 42" fill="none"><path d="M4 31 18 8l8 12 5-7 8 18H4Z" stroke="currentColor" strokeWidth="1.8"/><path d="m12 31 7-11 6 8 4-6 5 9" stroke="currentColor" strokeWidth="1.4"/><circle cx="31" cy="10" r="2" fill="currentColor"/></svg></span><span className={styles.brandType}><b>ORAKZAI</b><small>GROUP</small></span></Link>;
+  return <Link href="/" className={styles.brand} aria-label="Orakzai Group home"><span className={styles.brandMark} aria-hidden="true"><Image src="/orakzai-emblem.png" alt="" width={42} height={42} priority /></span><span className={styles.brandType}><b>ORAKZAI</b><small>GROUP</small></span></Link>;
 }
 
 export default function SidebarShell() {
