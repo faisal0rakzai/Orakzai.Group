@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Building2, Cpu, Landmark, Layers3, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, ChevronDown, Cpu, Layers3, Smartphone } from 'lucide-react';
 import { SITE } from '@/lib/site';
 
 const categories = ['Popular', 'Technology', 'Finance', 'Real Estate'] as const;
@@ -25,65 +25,93 @@ const ventures: Venture[] = [
   { name: 'Orakzai Group', category: 'Business Ecosystem', filter: 'Popular', mark: 'OG', href: '/companies' },
 ];
 
+const faqs = [
+  { question: 'When was Orakzai Group established?', answer: `Orakzai Group was established in ${SITE.founded}.` },
+  { question: 'What is Orakzai Group?', answer: 'A diversified business and technology group building businesses across technology, finance, real estate and emerging industries.' },
+  { question: 'Are 12 Mother Companies and 250 Projects completed?', answer: 'No. These are long-term vision targets for the future, not completed achievements or current operating totals.' },
+  { question: 'Where can I explore the Group’s ventures?', answer: 'Visit the ventures list above or the businesses directory for available company information and official venture links.' },
+];
+
 function VentureRow({ venture }: { venture: Venture }) {
   const content = <>
-    <span className={`mobile-venture-mark mark-${venture.mark.toLowerCase()}`} aria-hidden="true">{venture.mark}</span>
-    <span className="mobile-venture-copy"><strong>{venture.name}</strong><small>{venture.category}</small></span>
-    {venture.planned ? <span className="venture-status">PLANNED</span> : <ArrowUpRight className="venture-open" size={17} aria-hidden="true" />}
+    <span className={`venture-mark mark-${venture.mark.toLowerCase()}`} aria-hidden="true">{venture.mark}</span>
+    <span className="venture-copy"><strong>{venture.name}</strong><small>{venture.category}</small></span>
+    {venture.planned ? <span className="venture-status">PLANNED</span> : <ArrowUpRight className="venture-open" size={16} aria-hidden="true" />}
   </>;
+
   return venture.href
-    ? <a className="mobile-venture-row" href={venture.href} target={venture.href.startsWith('http') ? '_blank' : undefined} rel={venture.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{content}</a>
-    : <div className="mobile-venture-row mobile-venture-planned" aria-label={`${venture.name}, planned initiative`}>{content}</div>;
+    ? <a className="venture-row" href={venture.href} target={venture.href.startsWith('http') ? '_blank' : undefined} rel={venture.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{content}</a>
+    : <div className="venture-row venture-planned" aria-label={`${venture.name}, planned initiative`}>{content}</div>;
 }
 
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState<Category>('Popular');
-  const visibleVentures = activeCategory === 'Popular'
-    ? ventures
-    : ventures.filter((venture) => venture.filter === activeCategory);
+  const visibleVentures = activeCategory === 'Popular' ? ventures : ventures.filter((venture) => venture.filter === activeCategory);
 
-  return <main className="group-mobile-home">
-    <section className="mobile-home-hero" aria-labelledby="home-title">
+  return <div className="group-mobile-home">
+    <section className="home-hero" aria-labelledby="home-title">
       <div className="established-block"><strong>{SITE.founded}</strong><span>GROUP ESTABLISHED</span></div>
-      <p className="mobile-hero-kicker">ORAKZAI GROUP</p>
       <h1 id="home-title">BUILDING<br /><em>THE FUTURE</em></h1>
-      <p className="mobile-hero-description">A diversified business and technology group building businesses across technology, finance, real estate and emerging industries.</p>
-      <div className="mobile-vision-pair" aria-label="Future vision targets">
-        <div className="mobile-vision-stat"><strong>12</strong><span>Mother Companies</span><small>LONG-TERM VISION</small></div>
-        <div className="mobile-vision-divider" aria-hidden="true" />
-        <div className="mobile-vision-stat"><strong>250</strong><span>Projects</span><small>LONG-TERM VISION</small></div>
+      <p className="hero-description">A diversified business and technology group building businesses across multiple industries.</p>
+      <div className="vision-pair" aria-label="Long-term vision targets">
+        <div className="vision-stat"><strong>12</strong><span>Mother Companies</span><small>LONG-TERM VISION</small></div>
+        <span className="vision-divider" aria-hidden="true" />
+        <div className="vision-stat"><strong>250</strong><span>Projects</span><small>LONG-TERM VISION</small></div>
       </div>
-      <Link className="mobile-home-cta" href="#group-info">EXPLORE OUR GROUP <ArrowRight size={16} aria-hidden="true" /></Link>
-      <span className="mobile-hero-footnote">A VISION FOR WHAT WE CAN BUILD TOGETHER</span>
+      <Link className="home-cta" href="#featured-ventures">EXPLORE ORAKZAI GROUP <ArrowRight size={16} aria-hidden="true" /></Link>
     </section>
 
-    <section className="mobile-ventures" aria-labelledby="ventures-heading">
-      <div className="mobile-section-heading"><span>OUR ECOSYSTEM</span><h2 id="ventures-heading">Ventures &amp; initiatives</h2></div>
-      <div className="mobile-venture-tabs" role="tablist" aria-label="Filter ventures">
+    <section className="featured-ventures" id="featured-ventures" aria-labelledby="ventures-heading">
+      <h2 className="visually-hidden" id="ventures-heading">Featured ventures and initiatives</h2>
+      <div className="venture-tabs" role="tablist" aria-label="Filter ventures">
         {categories.map((category) => <button key={category} role="tab" aria-selected={activeCategory === category} className={activeCategory === category ? 'is-active' : ''} onClick={() => setActiveCategory(category)}>{category}</button>)}
       </div>
-      <div className="mobile-venture-list" role="tabpanel" aria-label={`${activeCategory} ventures`}>
+      <div className="venture-list" role="tabpanel" aria-label={`${activeCategory} ventures`}>
         {visibleVentures.map((venture) => <VentureRow key={venture.name} venture={venture} />)}
       </div>
-      <Link className="mobile-view-all" href="/companies">View all businesses <ArrowRight size={14} aria-hidden="true" /></Link>
+      <Link className="view-all" href="/companies">View All <ArrowRight size={14} aria-hidden="true" /></Link>
     </section>
 
-    <section className="mobile-recognition" aria-labelledby="identity-heading">
-      <div className="identity-seal" aria-hidden="true"><span>OG</span><i /></div>
-      <div><span className="mobile-section-label">CORPORATE IDENTITY</span><h2 id="identity-heading">An independent group.<br /><em>A long-term vision.</em></h2><p>Established in 2018, Orakzai Group brings together businesses and initiatives under a shared ambition. This section reflects verified group identity—not awards, rankings, or claimed partnerships.</p></div>
+    <section className="recognition-strip" aria-label="Verified corporate identity">
+      <div className="identity-mark" aria-hidden="true">OG</div>
+      <div className="identity-copy"><strong>Orakzai Group</strong><span>Established {SITE.founded} · Founder &amp; Chairman Faisal Orakzai</span></div>
+      <ArrowUpRight size={16} aria-hidden="true" />
     </section>
 
-    <section className="mobile-long-term" id="group-info" aria-labelledby="long-term-heading">
-      <span className="mobile-section-label"><Sparkles size={13} aria-hidden="true" /> OUR PURPOSE</span>
+    <section className="long-term" id="group-info" aria-labelledby="long-term-heading">
       <h2 id="long-term-heading">BUILT FOR<br /><em>THE LONG TERM</em></h2>
-      <p className="mobile-long-term-copy">We are building an ecosystem for developing technology, businesses and opportunities. Our mission is to bring entrepreneurial thinking and practical capability together—creating a stronger foundation for what comes next.</p>
-      <div className="mobile-fact-list">
-        <div className="mobile-fact"><span className="fact-icon"><Landmark size={17} /></span><span><small>FOUNDED</small><strong>2018</strong></span></div>
-        <div className="mobile-fact"><span className="fact-icon"><Building2 size={17} /></span><span><small>FOUNDER &amp; CHAIRMAN</small><strong>Faisal Orakzai</strong></span></div>
-        <div className="mobile-fact"><span className="fact-icon"><Layers3 size={17} /></span><span><small>GROUP VISION · FUTURE GOAL</small><strong>12 Mother Companies</strong></span></div>
-        <div className="mobile-fact"><span className="fact-icon"><Cpu size={17} /></span><span><small>LONG-TERM PROJECT VISION · FUTURE GOAL</small><strong>250 Projects</strong></span></div>
+      <p className="long-term-copy">We are building an ecosystem for developing technology, businesses and opportunities. Our mission is to bring entrepreneurial thinking and practical capability together for the future.</p>
+      <div className="long-term-stats" aria-label="Group facts and future goals">
+        <div className="long-term-stat"><strong>2018</strong><span>GROUP FOUNDED</span></div>
+        <div className="long-term-stat"><strong>12</strong><span>MOTHER COMPANIES · VISION</span></div>
+        <div className="long-term-stat"><strong>250</strong><span>PROJECTS · VISION</span></div>
       </div>
-      <p className="mobile-goal-note">The 12-company and 250-project figures are future vision targets—not completed achievements or current operating totals.</p>
+      <p className="goal-disclaimer">12 Mother Companies and 250 Projects are future vision targets—not completed achievements.</p>
     </section>
-  </main>;
+
+    <section className="group-highlights" aria-labelledby="highlights-heading">
+      <div className="compact-section-head"><span>ORAKZAI GROUP</span><h2 id="highlights-heading">A growing business ecosystem</h2></div>
+      <div className="highlight-list">
+        <div className="highlight-row"><span className="highlight-icon"><Cpu size={18} aria-hidden="true" /></span><span><strong>Technology</strong><small>OkzByte · AI &amp; Technology</small></span><ArrowUpRight size={15} aria-hidden="true" /></div>
+        <div className="highlight-row"><span className="highlight-icon"><Layers3 size={18} aria-hidden="true" /></span><span><strong>Finance &amp; digital ventures</strong><small>OKBOND · Blockchain &amp; Digital Finance</small></span><ArrowUpRight size={15} aria-hidden="true" /></div>
+        <div className="highlight-row"><span className="highlight-icon"><Building2 size={18} aria-hidden="true" /></span><span><strong>Other initiatives</strong><small>Shamim Forever · Orakzai Properties (planned)</small></span><ChevronDown size={15} aria-hidden="true" /></div>
+      </div>
+    </section>
+
+    <section className="digital-promo" aria-labelledby="digital-heading">
+      <span className="digital-icon"><Smartphone size={21} aria-hidden="true" /></span>
+      <div className="digital-copy"><span>DIGITAL ECOSYSTEM</span><h2 id="digital-heading">Explore the Group’s ventures</h2><p>Discover available businesses and initiatives across the Orakzai ecosystem.</p></div>
+      <Link href="/companies" aria-label="Explore Orakzai Group businesses"><ArrowRight size={18} aria-hidden="true" /></Link>
+    </section>
+
+    <section className="faq-section" aria-labelledby="faq-heading">
+      <div className="compact-section-head"><span>QUICK ANSWERS</span><h2 id="faq-heading">Frequently Asked Questions</h2></div>
+      <div className="faq-list">{faqs.map((faq) => <details className="faq-item" key={faq.question}><summary>{faq.question}<ChevronDown size={16} aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}</div>
+    </section>
+
+    <section className="latest-news" aria-labelledby="news-heading">
+      <div><span className="news-eyebrow">THE NEWSROOM</span><h2 id="news-heading">Latest News</h2><p>Official announcements and Group updates will be shared through the Newsroom.</p></div>
+      <Link href="/news">Visit Newsroom <ArrowRight size={14} aria-hidden="true" /></Link>
+    </section>
+  </div>;
 }
